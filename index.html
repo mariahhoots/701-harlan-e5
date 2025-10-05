@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Property Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-bottom: 3px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            border: none;
+            padding: 0;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.9rem 1.5rem;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: #667eea;
+        }
+
+        .nav-item.active {
+            background: rgba(102,126,234,0.2);
+            border-left-color: #667eea;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0.5rem;
+            }
+
+            .nav-item {
+                flex: 1 1 45%;
+                padding: 0.7rem;
+                text-align: center;
+                font-size: 0.85rem;
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .photo-gallery img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .welcome-section h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .quick-link-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #2c3e50;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+
+        .quick-link-card h3 {
+            color: #667eea;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .quick-link-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+            page-break-inside: avoid;
+            scroll-margin-top: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e8eaf6;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .emergency-box {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-box strong {
+            color: #e65100;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .wifi-credentials {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .wifi-credentials div {
+            margin-bottom: 0.5rem;
+        }
+
+        .wifi-credentials strong {
+            color: #1565c0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f5f5f5;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: #fff9c4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media print {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            .welcome-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Property Guide</h2>
+                <p>701 N Harlan, Unit E5</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#welcome" class="nav-item active">🏠 Welcome</a>
+                <a href="#move-in" class="nav-item">🔑 Move-In Instructions</a>
+                <a href="#emergency" class="nav-item">🚨 Emergency Contacts</a>
+                <a href="#property-details" class="nav-item">📋 Property Details</a>
+                <a href="#important-dates" class="nav-item">📅 Important Dates</a>
+                <a href="#house-rules" class="nav-item">📜 House Rules</a>
+                <a href="#trash" class="nav-item">♻️ Trash & Recycling</a>
+                <a href="#amenities" class="nav-item">📍 Local Amenities</a>
+                <a href="#parking" class="nav-item">🚗 Parking Rules</a>
+                <a href="#hoa-rules" class="nav-item">📜 HOA Rules</a>
+                <a href="#move-out" class="nav-item">📦 Move-Out</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="container">
+                <!-- Welcome Section -->
+                <section id="welcome" class="welcome-section">
+                    <h1>Welcome to Your New Home! 🎉</h1>
+                    <p style="margin-bottom: 1rem;">701 North Harlan, Building 2, Unit E5<br>Lakewood, CO 80214</p>
+                    <p>This guide contains everything you need to know about your new rental home. Use the navigation menu on the left to quickly find information about move-in, utilities, house rules, and more.</p>
+
+                    <div class="quick-links">
+                        <a href="#move-in" class="quick-link-card">
+                            <div style="font-size: 2rem;">🔑</div>
+                            <h3>Move-In Day</h3>
+                            <p>Access codes & instructions</p>
+                        </a>
+                        <a href="#emergency" class="quick-link-card">
+                            <div style="font-size: 2rem;">🚨</div>
+                            <h3>Emergency Info</h3>
+                            <p>Important contact numbers</p>
+                        </a>
+                        <a href="#trash" class="quick-link-card">
+                            <div style="font-size: 2rem;">♻️</div>
+                            <h3>Trash & Recycling</h3>
+                            <p>Disposal guidelines</p>
+                        </a>
+                        <a href="#house-rules" class="quick-link-card">
+                            <div style="font-size: 2rem;">📜</div>
+                            <h3>House Rules</h3>
+                            <p>Important policies & guidelines</p>
+                        </a>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <h3 style="color: #667eea; margin-top: 0;">Quick Reference</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left;">
+                            <div>
+                                <strong>🚗 Garage Code:</strong> 0707
+                            </div>
+                            <div>
+                                <strong>🔒 Lockbox Code:</strong> 6818
+                            </div>
+                            <div>
+                                <strong>📅 Move-In:</strong> Oct 6, 2025
+                            </div>
+                            <div>
+                                <strong>💰 Rent Due:</strong> 1st of month
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="content">
+                    <!-- Move-In Instructions -->
+                    <section id="move-in">
+                        <h2>🔑 Move-In Instructions</h2>
+                        <p><strong>Lease Start Date: October 6, 2025</strong></p>
+
+                        <h3 style="margin-top: 1.5rem;">Step-by-Step Access Instructions:</h3>
+                        <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #4caf50; margin-top: 1rem;">
+                            <ol style="margin: 0; padding-left: 1.5rem;">
+                                <li style="margin-bottom: 1rem;">
+                                    <strong>Enter the Garage</strong><br>
+                                    Garage Code: <span class="highlight" style="background: #fff9c4; padding: 0.3rem 0.6rem; font-family: monospace; font-size: 1.1rem;">0707</span>
+                                </li>
+                                <li style="margin-bottom: 1rem;">
+                                    <strong>Go to the Storage Unit</strong><br>
+                                    You will see a lockbox on the storage unit
+                                </li>
+                                <li style="margin-bottom: 1rem;">
+                                    <strong>Open the Lockbox</strong><br>
+                                    Lockbox Code: <span class="highlight" style="background: #fff9c4; padding: 0.3rem 0.6rem; font-family: monospace; font-size: 1.1rem;">6818</span><br>
+                                    Inside you will find 2 keys:
+                                    <ul style="margin-top: 0.5rem;">
+                                        <li>1 key for the storage unit</li>
+                                        <li>1 spare key for Unit E5</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 1rem;">
+                                    <strong>Use the Spare Key to Enter Unit E5</strong><br>
+                                    After entering, replace keys back in the lockbox
+                                </li>
+                                <li style="margin-bottom: 0;">
+                                    <strong>Items on Table in Unit:</strong>
+                                    <ul style="margin-top: 0.5rem;">
+                                        <li>Unit keys (for you to keep)</li>
+                                        <li>Garage door opener</li>
+                                        <li>Mail keys</li>
+                                        <li>Parking pass (1)</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="info-box" style="margin-top: 1.5rem; background: #fff3e0; border-left-color: #ff9800;">
+                            <strong style="color: #e65100;">Important First Day Tasks:</strong>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>Set up utilities (gas and electric) in your name immediately</li>
+                                <li>Add landlord as emergency contact on utility accounts</li>
+                                <li>Take photos/video documenting condition of unit</li>
+                                <li>Test all smoke and carbon monoxide detectors</li>
+                                <li>Locate circuit breaker panel</li>
+                                <li>Set up renter's insurance (required)</li>
+                            </ul>
+                        </div>
+                    </section>
+
+            <!-- Emergency Contacts -->
+            <section id="emergency">
+                <h2>🚨 Emergency Contacts</h2>
+                <div class="emergency-box">
+                    <strong>Emergency Services (Police, Fire, Medical):</strong>
+                    <div>📞 911</div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>Landlord/Property Manager</strong>
+                        Name: Mariah N Hoots<br>
+                        📞 Phone: (970) 846-2670<br>
+                        📧 Email: mariah.hoots@gmail.com<br>
+                        📍 Address: 24555 CR 42, Steamboat Springs, CO<br>
+                        <em style="font-size: 0.9rem;">Call or text for any issues</em>
+                    </div>
+                    <div class="info-box">
+                        <strong>Emergency Maintenance</strong>
+                        Contact landlord immediately for:<br>
+                        • Gas leaks<br>
+                        • No heat in winter<br>
+                        • Major water leaks/flooding<br>
+                        • No electricity (entire unit)<br>
+                        • Broken locks/security issues
+                    </div>
+                </div>
+            </section>
+
+            <!-- Property Details -->
+            <section id="property-details">
+                <h2>🏠 Property Details</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>Bedrooms:</strong> 3
+                    </div>
+                    <div class="info-box">
+                        <strong>Bathrooms:</strong> 2
+                    </div>
+                    <div class="info-box">
+                        <strong>Address:</strong> 701 North Harlan, Building 2, Unit E5<br>
+                        Lakewood, CO 80214
+                    </div>
+                    <div class="info-box">
+                        <strong>Parking:</strong> 1 assigned space<br>
+                        Parking pass on table in unit
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">Property Photos</h3>
+                <div class="photo-gallery">
+                    <img src="images/IMG_0042.jpg" alt="Property exterior">
+                    <img src="images/IMG_0043.jpg" alt="Living area">
+                    <img src="images/IMG_0044.jpg" alt="Kitchen">
+                    <img src="images/IMG_0045.jpg" alt="Bedroom">
+                    <img src="images/IMG_0046.jpg" alt="Bathroom">
+                    <img src="images/IMG_0047.jpg" alt="Interior view">
+                    <img src="images/IMG_0048.jpg" alt="Interior view">
+                    <img src="images/IMG_0049.jpg" alt="Interior view">
+                    <img src="images/IMG_0050.jpg" alt="Interior view">
+                    <img src="images/IMG_0051.jpg" alt="Interior view">
+                    <img src="images/IMG_0052.jpg" alt="Interior view">
+                    <img src="images/IMG_0053.jpg" alt="Interior view">
+                    <img src="images/IMG_0055.jpg" alt="Interior view">
+                    <img src="images/IMG_0056.jpg" alt="Interior view">
+                    <img src="images/IMG_0057.jpg" alt="Interior view">
+                    <img src="images/IMG_0058.jpg" alt="Interior view">
+                    <img src="images/IMG_0059.jpg" alt="Interior view">
+                    <img src="images/IMG_0060.jpg" alt="Interior view">
+                    <img src="images/IMG_0061.jpg" alt="Interior view">
+                    <img src="images/IMG_0062.jpg" alt="Interior view">
+                    <img src="images/IMG_0063.jpg" alt="Interior view">
+                    <img src="images/IMG_0064.jpg" alt="Interior view">
+                    <img src="images/IMG_0065.jpg" alt="Interior view">
+                    <img src="images/IMG_0066.jpg" alt="Interior view">
+                    <img src="images/IMG_0067.jpg" alt="Interior view">
+                    <img src="images/Garage.jpg" alt="Garage">
+                </div>
+            </section>
+
+            <!-- Important Dates -->
+            <section id="important-dates">
+                <h2>📅 Important Dates</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>Move-In Date:</strong>
+                        October 6, 2025
+                    </div>
+                    <div class="info-box">
+                        <strong>Rent Due Date:</strong>
+                        <span class="highlight">1st of each month</span><br>
+                        Monthly Rent: $2,500.00
+                    </div>
+                    <div class="info-box">
+                        <strong>Lease End Date:</strong>
+                        September 30, 2026<br>
+                        (11:59 PM)
+                    </div>
+                </div>
+            </section>
+
+            <!-- House Rules -->
+            <section id="house-rules">
+                <h2>📋 House Rules</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>Occupancy Limit</strong>
+                        Maximum 1 person without landlord consent<br>
+                        Extended overnight visitors (beyond 14 days) are prohibited
+                    </div>
+                    <div class="info-box">
+                        <strong>Pet Policy</strong>
+                        <span class="highlight">NO PETS ALLOWED</span><br>
+                        Pets are not permitted on the leased premises
+                    </div>
+                    <div class="info-box">
+                        <strong>Smoking Policy</strong>
+                        <span class="highlight">NO SMOKING</span><br>
+                        No tobacco, marijuana, or vaping anywhere on premises<br>
+                        Marijuana use/possession/growing is strictly prohibited
+                    </div>
+                    <div class="info-box">
+                        <strong>Guest Policy</strong>
+                        Guests welcome<br>
+                        Extended overnight guests (beyond 14 days) not permitted<br>
+                        Tenant responsible for all guest conduct
+                    </div>
+                </div>
+                <h3 style="margin-top: 1.5rem;">Additional Rules</h3>
+                <ul>
+                    <li><strong>No open fire pits</strong> allowed on the patio</li>
+                    <li><strong>Alterations prohibited</strong> without landlord's prior written consent (includes painting, light fixtures, shelving)</li>
+                    <li><strong>Cannot change locks</strong> without landlord's permission</li>
+                    <li><strong>Trash disposal:</strong> Deposit all trash in designated locations only</li>
+                    <li><strong>Follow all HOA rules and regulations</strong> - violations may result in fines charged to tenant</li>
+                </ul>
+
+                <div class="info-box" style="margin-top: 1.5rem; background: #e3f2fd; border-left-color: #2196f3;">
+                    <strong style="color: #1565c0;">📋 Lease Agreement</strong>
+                    <p style="margin-top: 0.5rem;"><strong>You must abide by ALL terms and conditions in your signed lease agreement.</strong> This guide is a summary of important information, but your lease is the binding legal document. In case of any conflict between this guide and your lease, the lease takes precedence. Please review your lease carefully and follow all requirements.</p>
+                </div>
+            </section>
+
+            <!-- Trash & Recycling -->
+            <section id="trash">
+                <h2>♻️ Trash & Recycling</h2>
+                <p><strong>Trash and recycling services are included in your rent.</strong></p>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>Trash Disposal</strong>
+                        Deposit all trash, garbage, rubbish, or refuse in designated locations only<br>
+                        Do not allow accumulation on the premises
+                    </div>
+                    <div class="info-box">
+                        <strong>Recycling</strong>
+                        Use designated recycling locations<br>
+                        Follow HOA guidelines for recycling
+                    </div>
+                    <div class="info-box">
+                        <strong>Important</strong>
+                        Check with HOA for specific pickup days and bin locations<br>
+                        Follow all association rules for waste disposal
+                    </div>
+                </div>
+            </section>
+
+            <!-- Local Amenities -->
+            <section id="amenities">
+                <h2>📍 Local Amenities - Lakewood, CO</h2>
+                <p>Your rental is located in Lakewood, Colorado (80214). Below are some nearby amenities:</p>
+
+                <h3>Grocery Stores</h3>
+                <ul>
+                    <li><strong>King Soopers</strong> - Multiple locations in Lakewood</li>
+                    <li><strong>Safeway</strong> - Various locations nearby</li>
+                    <li><strong>Walmart Supercenter</strong> - 7800 W Alameda Ave</li>
+                    <li><strong>Natural Grocers</strong> - Organic options available</li>
+                </ul>
+
+                <h3>Healthcare</h3>
+                <ul>
+                    <li><strong>St. Anthony Hospital</strong> - 11600 W 2nd Pl, Lakewood - Emergency Room 24/7</li>
+                    <li><strong>Urgent Care Centers</strong> - Multiple locations throughout Lakewood</li>
+                    <li><strong>Various Medical Clinics</strong> - Check local listings</li>
+                </ul>
+
+                <h3>Dining & Entertainment</h3>
+                <ul>
+                    <li><strong>Belmar Shopping District</strong> - Dining, shopping, and entertainment</li>
+                    <li><strong>Edgewater Market Place</strong> - Shopping and dining</li>
+                    <li><strong>Colorado Mills Mall</strong> - Shopping and restaurants</li>
+                    <li><strong>Bear Creek Lake Park</strong> - Outdoor recreation</li>
+                    <li><strong>Downtown Lakewood</strong> - Local restaurants and shops</li>
+                </ul>
+
+                <h3>Other Essentials</h3>
+                <ul>
+                    <li><strong>USPS Post Office</strong> - Multiple locations in Lakewood</li>
+                    <li><strong>Pharmacies</strong> - Walgreens, CVS, King Soopers Pharmacy</li>
+                    <li><strong>Gas Stations</strong> - Shell, Conoco, King Soopers Fuel Centers</li>
+                    <li><strong>Banks</strong> - Wells Fargo, Chase, US Bank, and credit unions</li>
+                    <li><strong>Public Transit</strong> - RTD bus routes serve the area</li>
+                </ul>
+            </section>
+
+            <!-- Parking Rules & Regulations -->
+            <section id="parking">
+                <h2>🚗 Parking Rules & Regulations</h2>
+                <p><strong>IMPORTANT: Parking violations may result in booting or towing at tenant's expense!</strong></p>
+
+                <div class="info-box" style="margin-top: 1.5rem; background: #ffebee; border-left-color: #f44336;">
+                    <strong style="color: #c62828;">⚠️ Critical Warning</strong>
+                    <p style="margin-top: 0.5rem;">Failure to follow parking rules and regulations may result in your vehicle being <strong>booted or towed</strong>. The landlord cannot prevent or reverse this action. You will be responsible for paying all booting/towing fees, which can be several hundred dollars.</p>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Tenant Parking</h3>
+                <div class="info-box">
+                    <strong>Assigned Parking</strong>
+                    You have 1 assigned parking space<br>
+                    Parking pass provided on table in unit<br>
+                    <span class="highlight">ALWAYS display your parking pass</span>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Visitor Parking</h3>
+                <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #4caf50; margin-top: 1rem;">
+                    <p style="margin: 0;"><strong>ALL VISITORS MUST PARK IN DESIGNATED VISITOR PARKING AREAS ONLY</strong></p>
+                    <p style="margin-top: 1rem;">Visitor parking is located in specific areas of the complex as shown in the map below.</p>
+                    <div style="margin-top: 1rem; text-align: center;">
+                        <img src="images/visitor-parking-map.jpeg" alt="Visitor Parking Map" style="max-width: 100%; height: auto; border-radius: 8px; border: 2px solid #4caf50;">
+                    </div>
+                    <p style="margin-top: 1rem;"><strong>Visitors parking in resident spaces or unauthorized areas WILL BE TOWED.</strong></p>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Parking Rules You Must Follow</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Display parking passes</strong> at all times in your assigned spaces</li>
+                    <li><strong>Visitors must use visitor parking areas only</strong> (see map/signage)</li>
+                    <li><strong>Do not park in:</strong>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>Fire lanes or emergency access areas</li>
+                            <li>Handicap spaces (unless you have proper permits)</li>
+                            <li>Loading zones</li>
+                        </ul>
+                    </li>
+                    <li><strong>Do not store inoperable vehicles</strong> - vehicles must be registered and in working condition</li>
+                    <li><strong>No vehicle repairs</strong> in parking areas (except emergency situations)</li>
+                    <li><strong>Follow all HOA parking rules and regulations</strong> - violations result in fines charged to tenant</li>
+                </ul>
+
+                <div class="info-box" style="margin-top: 1.5rem; background: #fff3e0; border-left-color: #ff9800;">
+                    <strong style="color: #e65100;">Additional Vehicle Storage</strong>
+                    <p style="margin-top: 0.5rem;">No boats, campers, snowmobiles, engines, furniture, building materials, or other items may be stored in parking spaces or common areas without prior landlord permission.</p>
+                    <p style="margin-top: 0.5rem;">Unauthorized items may be towed at owner's expense.</p>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">What Happens If You Violate Parking Rules?</h3>
+                <div style="background: #ffebee; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #f44336; margin-top: 1rem;">
+                    <ol style="margin: 0; padding-left: 1.5rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Your vehicle may be booted or towed immediately</strong></li>
+                        <li style="margin-bottom: 0.5rem;"><strong>You will pay all fees</strong></li>
+                        <li style="margin-bottom: 0.5rem;"><strong>The landlord CANNOT help</strong> - this is enforced by the HOA/parking enforcement company</li>
+                        <li style="margin-bottom: 0;"><strong>You may be fined by the HOA</strong> - any fines assessed to the landlord will be passed to you as per your lease</li>
+                    </ol>
+                </div>
+
+                <p style="margin-top: 1.5rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;"><strong>📸 Tip:</strong> Take photos of visitor parking areas when you first arrive so you can easily direct guests to the correct location.</p>
+            </section>
+
+            <!-- HOA Rules & Regulations -->
+            <section id="hoa-rules">
+                <h2>📜 HOA Rules</h2>
+                <p><strong>Please reference HOA rules provided to you.</strong></p>
+
+                <div class="info-box" style="margin-top: 1.5rem; background: #ffebee; border-left-color: #f44336;">
+                    <strong style="color: #c62828;">⚠️ Final Reminder</strong>
+                    <p style="margin-top: 0.5rem;"><strong>YOU ARE RESPONSIBLE FOR FOLLOWING ALL HOA RULES.</strong> Any fines assessed by the HOA due to your violations will be charged to you. The landlord cannot waive or reduce HOA fines. Please review these rules carefully and comply with all requirements to avoid penalties.</p>
+                </div>
+            </section>
+
+            <!-- Move-Out Instructions -->
+            <section id="move-out">
+                <h2>📦 Move-Out Instructions</h2>
+                <p><strong>Lease End Date: September 30, 2026 (11:59 PM)</strong></p>
+
+                <h3 style="margin-top: 1.5rem;">Tenant Departure Cleaning Checklist:</h3>
+                <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #2196f3; margin-top: 1rem;">
+
+                    <h4 style="margin-top: 0; color: #1565c0;">Entry & Entryway:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Clean entry closet floors & shelves</li>
+                        <li>Clean entryway floors</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Kitchen:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Wipe down all cabinetry inside and out (including shelving)</li>
+                        <li>Clean stove top, remove grate to clean under stove top</li>
+                        <li>Clean oven with self-cleaning mechanism & wipe out debris</li>
+                        <li>Clean inside and outside of microwave</li>
+                        <li>Clean under stove hood for grease</li>
+                        <li>Clean above cabinetry throughout kitchen</li>
+                        <li>Clean countertops</li>
+                        <li>Clean refrigerator & freezer</li>
+                        <li>Clean top of refrigerator</li>
+                        <li>Sweep & mop floor</li>
+                        <li>Use Magic Eraser on any scuff marks on walls throughout unit</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Laundry Room:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Remove all lint from dryer, wipe down front and back of both appliances</li>
+                        <li>Wipe down all cabinetry inside and out (including shelving)</li>
+                        <li>Sweep & mop floor</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Bathrooms:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Clean tub, shower walls & shower faucet</li>
+                        <li>Clean toilet bowl & exterior parts of toilet</li>
+                        <li>Wipe down all cabinetry inside and out</li>
+                        <li>Clean sink, faucets, mirror and counter tops</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Bedrooms:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Clean closet shelving</li>
+                        <li>Clean inside window glass & window sills</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Living Rooms:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Clean sliding glass door & windows</li>
+                        <li>Clean door & window sills</li>
+                        <li>Wipe down chimney</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; color: #1565c0;">Final Requirements:</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li><strong>Get carpet professionally cleaned upon move out</strong> (see lease section 20, surrender of premises)</li>
+                        <li>Wipe down all baseboards for dirt or dust</li>
+                        <li>Remove all personal belongings inside unit, storage closet and patio</li>
+                        <li>Throw all trash away</li>
+                    </ul>
+                </div>
+
+                <div style="background: #fff3e0; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #ff9800; margin-top: 1.5rem;">
+                    <h4 style="margin-top: 0; color: #e65100;">Keys & Items to Return:</h4>
+                    <p style="margin-top: 0.5rem;"><strong>Leave all keys on kitchen counter</strong> and check to make sure key in storage closet is there. Leave the following items:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>All unit keys</li>
+                        <li>Parking passes</li>
+                        <li>Garage door opener</li>
+                        <li>Mail keys</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="margin-top: 1.5rem; background: #ffebee; border-left-color: #f44336;">
+                    <strong style="color: #c62828;">Security Deposit Return:</strong>
+                    <p style="margin-top: 0.5rem;">Security deposit will be returned within 60 days after lease termination, minus any deductions for:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Unpaid rent or utilities</li>
+                        <li>Damages beyond normal wear and tear</li>
+                        <li>Cleaning fees if unit not left in "maid clean" condition</li>
+                        <li>Missing keys or other items</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><em>A written accounting will be provided if any portion is withheld.</em></p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Questions or concerns?</strong> Contact your landlord: Mariah N Hoots</p>
+            <p style="margin-top: 0.5rem;">📞 Phone/Text: (970) 846-2670 | 📧 Email: mariah.hoots@gmail.com</p>
+            <p style="margin-top: 0.5rem;">📍 24555 CR 42, Steamboat Springs, CO</p>
+            <p style="margin-top: 1rem;"><strong>Quick Reference Codes:</strong></p>
+            <ul style="list-style: none; padding: 0; margin-top: 0.5rem;">
+                <li>🚗 Garage Code: 0707</li>
+                <li>🔒 Lockbox Code: 6818</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Important Reminders:</strong></p>
+            <ul style="list-style: none; padding: 0; margin-top: 0.5rem;">
+                <li>✓ Security Deposit: $2,500.00</li>
+                <li>✓ Renter's Insurance: Required (must name landlord as additional insured)</li>
+                <li>✓ Parking: 1 assigned space (additional unnumbered spaces available)</li>
+                <li>✓ Early Termination: 45 days notice + 1.5 months rent fee</li>
+                <li>✓ Move-Out: Must be "maid clean" with carpets professionally cleaned</li>
+            </ul>
+            <p style="margin-top: 1.5rem;">We hope you enjoy your new home at 701 North Harlan, Unit E5!</p>
+        </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling and active navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section[id]');
+
+            // Update active nav item on click
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Update active nav item on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === '#' + current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
